@@ -1,0 +1,127 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Train drone detector (4 epochs, compare and continue until 08:00)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "scripts\\train_drone_detector_cycles.py",
+        "--dataset-yaml", "data\\datasets\\drone_multi_video_mcl_hardcase_bg3_v3_20261208\\dataset.yaml",
+        "--initial-weights", "runs\\drone\\dut_yolo26n_mcl_hardbg3_v3_960_until7am_20261208\\weights\\best_balanced.pt",
+        "--name", "dut_yolo26n_mcl_hardbg3_v3_4epoch_vscode",
+        "--cycle-epochs", "4",
+        "--estimate-cycle-minutes", "112",
+        "--batch", "6",
+        "--image-size", "960",
+        "--learning-rate", "0.000001",
+        "--warmup-epochs", "0.5",
+        "--close-mosaic", "0",
+        "--compare-every", "4"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Train drone detector (25 epochs, compare every 5)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "scripts\\train_drone_detector.py",
+        "--dataset-yaml", "data\\datasets\\external_drone_thesis_cc0_yolo\\dataset_plus_existing.yaml",
+        "--initial-weights", "runs\\drone\\dut_yolo26n_video_fullframes960_cc0plus19_batch6_cycle3_powershell_20261205\\weights\\best.pt",
+        "--epochs", "25",
+        "--batch", "6",
+        "--image-size", "960",
+        "--learning-rate", "0.000005",
+        "--patience", "12",
+        "--compare-every", "5",
+        "--name", "dut_yolo26n_video_fullframes960_cc0plus19_batch6_cycle4_vscode_20261205",
+        "--output-weights", "data\\models\\yolo26n-drone-video-fullframes960-cc0plus19-batch6-cycle4-vscode.pt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Continue drone training to 12h total (then stop)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "scripts\\continue_drone_training_to_12h.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Resume drone tile fine-tune from epoch 7 (VS Code Terminal)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "scripts\\train_drone_detector.py",
+        "--dataset-yaml", "data\\datasets\\dut_anti_uav_tiles960_video_split_20261206\\dataset_trainval.yaml",
+        "--initial-weights", "runs\\drone\\dut_yolo26n_tiles960_batch6_until12h_20261206_022740\\weights\\best.pt",
+        "--epochs", "10000",
+        "--batch", "6",
+        "--image-size", "960",
+        "--learning-rate", "0.000005",
+        "--patience", "12",
+        "--compare-every", "5",
+        "--duration-hours", "5.18",
+        "--name", "dut_yolo26n_tiles960_batch6_until12h_vscode_20261206",
+        "--output-weights", "data\\models\\yolo26n-drone-tiles960-until12h-vscode-20261206.pt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "problemMatcher": []
+    }
+  ]
+}

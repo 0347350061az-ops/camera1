@@ -1,0 +1,11 @@
+{
+  "backend": "auto",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "mjpg": true,
+  "auto_exposure": null,
+  "auto_exposure_value": 1,
+  "manual_exposure_value": 0,
+  "exposure": -6
+}
